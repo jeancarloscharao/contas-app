@@ -1,0 +1,107 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Controle de Contas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Dashboard Card -->
+  <ion-card class="dashboard-card">
+    <ion-card-header>
+      <ion-card-subtitle>Resumo Mensal</ion-card-subtitle>
+      <ion-card-title>Balanço Previsto</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <small>Saldo Atual</small>
+          <div class="value">{{ saldoAtual | currency:'BRL' }}</div>
+        </div>
+        <div class="summary-item">
+          <small>Receitas (Mês)</small>
+          <div class="value success">{{ receitasMes | currency:'BRL' }}</div>
+        </div>
+        <div class="summary-item">
+          <small>Despesas (Mês)</small>
+          <div class="value danger">{{ despesasMes | currency:'BRL' }}</div>
+        </div>
+      </div>
+
+      <div class="verdict-box" [ngClass]="saldoPrevisto < 0 ? 'alert' : 'positive'">
+        <strong>Saldo Previsto: {{ saldoPrevisto | currency:'BRL' }}</strong>
+        <p *ngIf="saldoPrevisto < 0">
+          <ion-icon name="warning-outline"></ion-icon>
+          Atenção: O saldo previsto não será suficiente para cobrir as contas.
+        </p>
+        <p *ngIf="saldoPrevisto >= 0">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          Saldo previsto positivo.
+        </p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Simple Filter -->
+  <ion-card class="filter-card">
+    <ion-item lines="none">
+      <ion-label>Filtrar Período</ion-label>
+    </ion-item>
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <ion-item lines="none" class="date-input">
+            <ion-input type="date" label="Início" labelPlacement="stacked"
+              (ionChange)="onFilterChange($event, 'start')"></ion-input>
+          </ion-item>
+        </ion-col>
+        <ion-col>
+          <ion-item lines="none" class="date-input">
+            <ion-input type="date" label="Fim" labelPlacement="stacked"
+              (ionChange)="onFilterChange($event, 'end')"></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+
+  <ion-list-header>
+    <ion-label>Lançamentos Recentes</ion-label>
+  </ion-list-header>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let item of filteredLancamentos">
+      <ion-item [class.pago]="item.pago">
+        <ion-label>
+          <h2>{{ item.descricao }}</h2>
+          <p>{{ item.vencimento | date:'dd/MM/yyyy' }}</p>
+        </ion-label>
+        <ion-note slot="end" [color]="item.tipo === 'receita' ? 'success' : 'danger'">
+          {{ item.tipo === 'receita' ? '+' : '-' }} {{ item.valor | currency:'BRL' }}
+          <div *ngIf="item.pago"><small>PAGO</small></div>
+        </ion-note>
+      </ion-item>
+
+      <ion-item-options side="start">
+        <ion-item-option (click)="togglePago(item)" color="success">
+          <ion-icon slot="icon-only"
+            [name]="item.pago ? 'close-circle-outline' : 'checkmark-circle-outline'"></ion-icon>
+        </ion-item-option>
+        <ion-item-option (click)="openEditModal(item)" color="primary">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+      <ion-item-options side="end">
+        <ion-item-option (click)="delete(item.id)" color="danger">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)='openAddModal()'>
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

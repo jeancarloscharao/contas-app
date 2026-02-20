@@ -1,0 +1,58 @@
+.dashboard-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 24px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.summary-item .value {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.summary-item .success { color: var(--ion-color-success); }
+.summary-item .danger { color: var(--ion-color-danger); }
+
+.verdict-box {
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.verdict-box.alert {
+  background: rgba(var(--ion-color-danger-rgb), 0.1);
+  color: var(--ion-color-danger);
+  border: 1px solid var(--ion-color-danger);
+}
+
+.verdict-box.positive {
+  background: rgba(var(--ion-color-success-rgb), 0.1);
+  color: var(--ion-color-success);
+  border: 1px solid var(--ion-color-success);
+}
+
+.verdict-box p {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pago {
+  --opacity: 0.6;
+}
+
+ion-item-sliding {
+  margin-bottom: 4px;
+}
+ion-fab {
+  margin-bottom: 20px;
+}
